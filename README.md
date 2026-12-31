@@ -35,7 +35,7 @@ Tinydroid is free for personal use and for developers who work alone, also for a
 
 **Windows** (64-bit, Windows 10 1803 or newer): download the Windows ZIP from [GitHub Actions](https://github.com/b4byhuey/tinydroid/actions/workflows/build-windows.yml) (Artifacts), unpack it, run `tinydroid-v<version>.exe` and drag an APK into the window. The program is not signed, so Windows may warn that the publisher is unknown, and Windows Defender may flag the download. [Why, and how to check](docs/usage.md#a-virus-warning).
 
-**Linux** (x86-64): unpack the `.tar.xz` from the same place or [build it](docs/building.md), then
+**Linux** (x86-64): [build it](docs/building.md), then
 
     ./tinydroid --serve 8080 --net
 
