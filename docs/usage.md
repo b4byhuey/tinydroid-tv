@@ -24,7 +24,7 @@ Most settings are in the app Settings on the home screen of the device. They are
 
 You need 64-bit Windows 10 (1803) or newer on a real computer. Tinydroid [does not start in a virtual machine](#one-device-per-computer).
 
-Unpack the whole ZIP into a folder and start `tinydroid-v<version>.exe`. Tinydroid starts in Android TV mode by default (1920×1080, remote-friendly navigation, and TV app pages). Use `--size` or `--dpi` to override the display. The program is not signed, so Windows may show "Windows protected your PC" the first time: choose "More info", then "Run anyway".
+Unpack the whole ZIP into a folder and start `tinydroid-v<version>.exe`. Tinydroid starts in Android TV mode by default (1920×1080, remote-friendly navigation, and TV app pages). Use `--size` or `--dpi` to override the display. On Windows, the window opens fullscreen by default; press F11 or Alt+Enter to return to windowed mode. The program is not signed, so Windows may show "Windows protected your PC" the first time: choose "More info", then "Run anyway".
 
 ### A virus warning
 

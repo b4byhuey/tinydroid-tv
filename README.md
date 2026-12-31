@@ -13,7 +13,7 @@
 
 **The same app on the same Android™ 11: 2,962 MB of RAM in Android Studio's emulator, 6 MB in Tinydroid.**
 
-Tinydroid runs Android apps without running a phone. There is no emulated computer, no kernel to boot and nothing to switch on in the BIOS. It starts in Android TV mode by default, with a remote-friendly home screen and 1920×1080 display; `--size` and `--dpi` can override the display. Start it, drag an APK into the window, and use the app.
+Tinydroid runs Android apps without running a phone. There is no emulated computer, no kernel to boot and nothing to switch on in the BIOS. It starts in Android TV mode by default, with a remote-friendly home screen and 1920×1080 display; `--size` and `--dpi` can override the display. On Windows, its window opens fullscreen by default; press F11 or Alt+Enter to switch back. Start it, drag an APK into the window, and use the app.
 
 So it is not an emulator. It is a compatibility layer, like [Wine](https://www.winehq.org), but for Android apps.
 
