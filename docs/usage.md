@@ -24,7 +24,7 @@ Most settings are in the app Settings on the home screen of the device. They are
 
 You need 64-bit Windows 10 (1803) or newer on a real computer. Tinydroid [does not start in a virtual machine](#one-device-per-computer).
 
-Unpack the whole ZIP into a folder and start `tinydroid-v<version>.exe`. The program is not signed, so Windows may show "Windows protected your PC" the first time: choose "More info", then "Run anyway".
+Unpack the whole ZIP into a folder and start `tinydroid-v<version>.exe`. Tinydroid starts in Android TV mode by default (1920×1080, remote-friendly navigation, and TV app pages). Use `--size` or `--dpi` to override the display. The program is not signed, so Windows may show "Windows protected your PC" the first time: choose "More info", then "Run anyway".
 
 ### A virus warning
 
@@ -115,7 +115,7 @@ The port is open to this computer only, and it does not ask for a key. The shell
 | `--game`, `--no-game` | game mode for everything, or for nothing |
 | `--gl gpu`, `cpu`, `auto` | who draws OpenGL |
 | `--landscape` | hold the device lying, for apps that do not mind |
-| `--tv` | a television instead of a phone: 1920x1080 unless `--size` says something else, a remote control (the arrow keys, Enter and Esc) instead of fingers, and the page that an app has for televisions |
+| `--tv` | compatibility option; television mode is already the default: 1920x1080 unless `--size` says something else, remote navigation, and the page that an app has for televisions |
 | `--size WxH`, `--dpi N` | another screen, for example `--size 1080x1920 --dpi 480` |
 | `--locale id-ID` | another language and country than that of the computer |
 | `--565` | 16-bit colours, which takes less memory |

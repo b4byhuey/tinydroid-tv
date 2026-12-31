@@ -13,7 +13,7 @@
 
 **The same app on the same Android™ 11: 2,962 MB of RAM in Android Studio's emulator, 6 MB in Tinydroid.**
 
-Tinydroid runs Android apps without running a phone. There is no emulated computer, no kernel to boot and nothing to switch on in the BIOS. Start it, drag an APK into the window, and use the app.
+Tinydroid runs Android apps without running a phone. There is no emulated computer, no kernel to boot and nothing to switch on in the BIOS. It starts in Android TV mode by default, with a remote-friendly home screen and 1920×1080 display; `--size` and `--dpi` can override the display. Start it, drag an APK into the window, and use the app.
 
 So it is not an emulator. It is a compatibility layer, like [Wine](https://www.winehq.org), but for Android apps.
 
@@ -33,7 +33,7 @@ It is experimental. Most of the open-source apps we tried work, some do not: see
 
 Tinydroid is free for personal use and for developers who work alone, also for apps that they sell. Companies need a [paid license](#license).
 
-**Windows** (64-bit, Windows 10 1803 or newer): download the ZIP from [Releases](https://github.com/zhinea/tinydroid/releases), unpack it, run `tinydroid-v<version>.exe` and drag an APK into the window. The program is not signed, so Windows may warn that the publisher is unknown, and Windows Defender may flag the download. [Why, and how to check](docs/usage.md#a-virus-warning).
+**Windows** (64-bit, Windows 10 1803 or newer): download the Windows ZIP from [GitHub Actions](https://github.com/b4byhuey/tinydroid/actions/workflows/build-windows.yml) (Artifacts), unpack it, run `tinydroid-v<version>.exe` and drag an APK into the window. The program is not signed, so Windows may warn that the publisher is unknown, and Windows Defender may flag the download. [Why, and how to check](docs/usage.md#a-virus-warning).
 
 **Linux** (x86-64): unpack the `.tar.xz` from the same place or [build it](docs/building.md), then
 
