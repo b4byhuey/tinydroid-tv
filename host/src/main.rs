@@ -415,7 +415,7 @@ fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
     let mut screen = if o.screen { let old = o.fds.as_deref().and_then(os::screen::Screen::resume); let new = old.is_none(); Some((match old { Some(s) => s, None => os::screen::Screen::new().map_err(|e| format!("{e}. With --serve 8080 the screen is a page in the browser"))? }, new)) } else { None };
     #[cfg(target_os = "linux")]
     if let Some((s, new)) = &mut screen {
-        if !std::env::args().any(|a| a == "--size" || a == "--tv") { let (w, h, dpi) = s.fit(); (o.cfg.w, o.cfg.h) = (w, h); if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = dpi; } }
+        if !std::env::args().any(|a| a == "--size" || o.tv) { let (w, h, dpi) = s.fit(); (o.cfg.w, o.cfg.h) = (w, h); if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = dpi; } }
         s.begin(*new, o.cfg.w, o.cfg.h, &o.data);
     }
     // (a program, or another app of the same device, comes later than that)
