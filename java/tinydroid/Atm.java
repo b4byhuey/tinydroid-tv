@@ -69,14 +69,18 @@ public abstract class Atm extends IActivityTaskManager.Stub {
             if (o == ActivityInfo.SCREEN_ORIENTATION_BEHIND) continue;
             if (o >= 0 || i == 0 || !clear(a)) break;
         }
-        boolean lies = (u & 1) != 0;
+        int[] d = Sys.display();
+        // Rotation zero is the panel's natural orientation, which is landscape on many TVs.
+        boolean naturalLandscape = (d[4] & 1) == 0 ? d[0] > d[1] : d[1] > d[0];
+        int landscape = naturalLandscape ? 0 : 1, portrait = landscape ^ 1;
+        boolean lies = (u & 1) == (naturalLandscape ? 0 : 1);
         switch (o) {
-            case ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE: case ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE: case ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE: return lies ? u : 1;
-            case ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE: return lies ? u : 3;
-            case ActivityInfo.SCREEN_ORIENTATION_PORTRAIT: case ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT: case ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT: return lies ? 0 : u;
-            case ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT: return lies || u == 0 ? 2 : u;
+            case ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE: case ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE: case ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE: return lies ? u : landscape;
+            case ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE: return lies ? u : (landscape ^ 2);
+            case ActivityInfo.SCREEN_ORIENTATION_PORTRAIT: case ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT: case ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT: return lies ? portrait : u;
+            case ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT: return lies || u == portrait ? (portrait ^ 2) : u;
             case ActivityInfo.SCREEN_ORIENTATION_NOSENSOR: return 0;
-            case ActivityInfo.SCREEN_ORIENTATION_LOCKED: return Sys.display()[4];
+            case ActivityInfo.SCREEN_ORIENTATION_LOCKED: return d[4];
             default: return u;
         }
     }

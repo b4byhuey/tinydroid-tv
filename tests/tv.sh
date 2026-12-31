@@ -12,8 +12,10 @@ run() { local app=$1 s=$2; shift 2; $B --sys $I --data $T/d --log 4 --locale en-
 keys() { local s=$1; shift; $B --sys $I --data $T/d --log 4 --locale en-US "$@" --script "until tinydroid.home 20000; wait 1500; $s" > $T/log 2>&1; }
 pages() { grep -aoE 'tv: page: .*' $T/log | tr -d '\r' | sed 's/.* of id.tinydroid.//' | paste -sd' '; }
 has() { grep -aq "tv: $1" $T/log; }
+lastPage() { grep -aoE 'tv: page: .*' "$T/log" | tail -1; }
 run id.tinydroid.tv "key 20; key 66; key 3; until tinydroid.home 5000"
 ok "TV mode is the default without --tv" "has 'page: Tv mode 4 4 touch 1 keys 2 features 1101 width 960'"
+ok "sensor-landscape keeps the TV display landscape" "lastPage | grep -q 'orientation landscape'"
 ok "the focus is there before a key is pressed, and follows the arrows" "[ \"\$(grep -aoE '(focus|pressed): .*' $T/log | tr -d '\r' | paste -sd'|')\" = 'focus: one|focus: two|pressed: two' ]"
 run id.tinydroid.tv "" --tv --size 1280x720
 ok "a smaller one shows as much" "has 'page: Tv mode 4 4 .* width 96[01]'"

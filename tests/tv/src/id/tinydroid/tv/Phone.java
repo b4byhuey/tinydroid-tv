@@ -1,6 +1,7 @@
 package id.tinydroid.tv;
 
 import android.app.*;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -9,6 +10,8 @@ import android.widget.*;
 
 /** Says what it is told about the device, and which of its buttons has the focus. */
 public class Phone extends Activity {
+    private static boolean checkedLandscapeOrientation;
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout l = new LinearLayout(this);
@@ -25,6 +28,14 @@ public class Phone extends Activity {
         PackageManager p = getPackageManager();
         StringBuilder f = new StringBuilder();
         for (String s : new String[] { PackageManager.FEATURE_LEANBACK, PackageManager.FEATURE_TELEVISION, PackageManager.FEATURE_TOUCHSCREEN, PackageManager.FEATURE_FAKETOUCH }) f.append(p.hasSystemFeature(s) ? 1 : 0);
-        Log.i("tv", "page: " + getClass().getSimpleName() + " mode " + getSystemService(UiModeManager.class).getCurrentModeType() + " " + (c.uiMode & Configuration.UI_MODE_TYPE_MASK) + " touch " + c.touchscreen + " keys " + c.navigation + " features " + f + " width " + c.screenWidthDp + " of " + getPackageName());
+        Log.i("tv", "page: " + getClass().getSimpleName() + " mode " + getSystemService(UiModeManager.class).getCurrentModeType() + " " + (c.uiMode & Configuration.UI_MODE_TYPE_MASK) + " touch " + c.touchscreen + " keys " + c.navigation + " features " + f + " width " + c.screenWidthDp + " orientation " + (c.orientation == Configuration.ORIENTATION_LANDSCAPE ? "landscape" : "portrait") + " of " + getPackageName());
+
+        // Regression test: a TV already in its natural landscape orientation must not turn portrait.
+        if (!checkedLandscapeOrientation) {
+            checkedLandscapeOrientation = true;
+            getWindow().getDecorView().post(() ->
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
+            );
+        }
     }
 }
