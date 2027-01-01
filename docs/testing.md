@@ -57,6 +57,7 @@ The [rule about automation](usage.md#what-tinydroid-does-not-do-and-why) holds f
 | `tests/fuzz.sh [first] [count]` | random Java programs: translated, interpreted, and on the JVM of the computer |
 | `tests/avc.sh`, `tests/hevc.sh` | H.264 and H.265 streams with many settings, bit for bit against ffmpeg |
 | `python3 tests/lang.py` | the texts that people see: each has its translation, none is left over, and both have the same places for names and numbers; `-v` lists what is missing |
+| `python3 tests/sqlite.py` | `core/sqlite/sqlite3.c` is the file that SQLite has published, by its checksum |
 | `cargo test --profile quick -p tinydroid-core jit` | the ARM64 translator against the interpreter |
 | `python3 tests/patterns.py > /tmp/p.txt; TINYDROID_PATTERNS=/tmp/p.txt TINYDROID_SYS=$PWD/image cargo test --profile quick -p tinydroid-core patterns` | regular expressions against those of the ICU of this computer, which Android has them from |
 | `python3 tests/order.py > /tmp/o.txt; TINYDROID_ORDER=/tmp/o.txt TINYDROID_SYS=$PWD/image cargo test --profile quick -p tinydroid-core collate` | the same for the order of words in 98 languages |
