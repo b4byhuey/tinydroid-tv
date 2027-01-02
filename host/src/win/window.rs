@@ -172,6 +172,8 @@ unsafe fn fill(on: bool) {
     }
     layout();
     InvalidateRect(t.wnd, std::ptr::null(), 0);
+    // The shell only covers the taskbar for a foreground fullscreen window.
+    if on && t.shown { SetForegroundWindow(t.wnd); }
 }
 /// As it was left the last time this app ran
 pub fn full(on: bool) { let t = s(); if t.shown { unsafe { fill(on); } } else { t.wish = on; } }
