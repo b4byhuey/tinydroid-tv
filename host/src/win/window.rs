@@ -161,12 +161,12 @@ unsafe fn fill(on: bool) {
         (t.big, t.up) = (true, false);
         let m = monitor_of(t.wnd, true);
         SetWindowLongPtrW(t.wnd, -16, 0x8200_0000 | if t.shown { 0x1000_0000 } else { 0 });
-        SetWindowPos(t.wnd, 0, m.l, m.t, m.r - m.l, m.b - m.t, 0x20);
+        SetWindowPos(t.wnd, -1, m.l, m.t, m.r - m.l, m.b - m.t, 0x20);
     } else {
         t.big = false;
         SetWindowLongPtrW(t.wnd, -16, STYLE as isize | 0x1000_0000);
         let b = t.back;
-        SetWindowPos(t.wnd, 0, b.l, b.t, b.r - b.l, b.b - b.t, 0x24);
+        SetWindowPos(t.wnd, -2, b.l, b.t, b.r - b.l, b.b - b.t, 0x20);
         // it may have been turned meanwhile
         if (b.r - b.l > b.b - b.t) != (t.dev.0 > t.dev.1) { shape(b); }
     }
